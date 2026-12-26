@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10131b" />
+    <meta
+      name="description"
+      content="أداة مجانية تعمل في المتصفح لمعاينة sprite sheets وتقسيمها إلى إطارات."
+    />
+    <title>مختبر الإطارات | Sprite Sheet Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="مختبر الإطارات، الصفحة الرئيسية">
+          <span class="brand-mark" aria-hidden="true">▦</span>
+          <span>مختبر الإطارات</span>
+        </a>
+        <span class="topbar-note">أدوات بسيطة لصنّاع الألعاب</span>
+      </header>
+
+      <main id="top">
+        <section class="intro" aria-labelledby="page-title">
+          <p class="eyebrow">SPRITE SHEET TOOL</p>
+          <h1 id="page-title">شوف الحركة قبل ما تدخلها لعبتك</h1>
+          <p class="intro-copy">
+            ارفع صورة الإطارات، اضبط أبعادها، وعاين الحركة. كل شيء يبقى على جهازك.
+          </p>
+        </section>
+
+        <section class="workspace" aria-label="محرر الإطارات">
+          <aside class="panel settings-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">١ / الإعداد</p>
+                <h2>صورة الإطارات</h2>
+              </div>
+              <span class="heading-icon" aria-hidden="true">↙</span>
+            </div>
+
+            <label class="drop-zone" id="dropZone" for="imageInput" tabindex="0">
+              <span class="upload-icon" aria-hidden="true">↑</span>
+              <span class="drop-title">اسحب الصورة إلى هنا</span>
+              <span class="drop-hint">أو اضغط لاختيار ملف PNG أو JPG</span>
+              <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
+            </label>
+            <p class="file-name" id="fileName">ما تم اختيار صورة</p>
+
+            <div class="divider"></div>
+
+            <div class="panel-heading compact-heading">
+              <div>
+                <p class="eyebrow">٢ / التقسيم</p>
+                <h2>حجم الإطار</h2>
+              </div>
+            </div>
+
+            <div class="field-grid">
+              <label class="field">
+                <span>العرض</span>
+                <span class="input-wrap"><input id="frameWidth" type="number" min="1" max="4096" value="32" inputmode="numeric" /><small>px</small></span>
+              </label>
+              <label class="field">
+                <span>الارتفاع</span>
+                <span class="input-wrap"><input id="frameHeight" type="number" min="1" max="4096" value="32" inputmode="numeric" /><small>px</small></span>
+              </label>
+              <label class="field">
+                <span>هامش أفقي</span>
+                <span class="input-wrap"><input id="marginX" type="number" min="0" max="4096" value="0" inputmode="numeric" /><small>px</small></span>
+              </label>
+              <label class="field">
+                <span>هامش عمودي</span>
+                <span class="input-wrap"><input id="marginY" type="number" min="0" max="4096" value="0" inputmode="numeric" /><small>px</small></span>
+              </label>
+              <label class="field">
+                <span>فراغ أفقي</span>
+                <span class="input-wrap"><input id="gapX" type="number" min="0" max="4096" value="0" inputmode="numeric" /><small>px</small></span>
+              </label>
+              <label class="field">
+                <span>فراغ عمودي</span>
+                <span class="input-wrap"><input id="gapY" type="number" min="0" max="4096" value="0" inputmode="numeric" /><small>px</small></span>
+              </label>
+            </div>
+
+            <div class="divider"></div>
+
+            <label class="field fps-field" for="fps">
+              <span class="fps-label"><span>سرعة الحركة</span><strong id="fpsValue">8 إطار/ث</strong></span>
+              <input id="fps" class="range-input" type="range" min="1" max="24" value="8" />
+            </label>
+
+            <p class="privacy-note"><span aria-hidden="true">◉</span> الصورة ما تنرفع لأي خادم؛ المعالجة داخل متصفحك.</p>
+          </aside>
+
+          <div class="results-column">
+            <section class="panel preview-panel" aria-labelledby="preview-title">
+              <div class="panel-heading preview-heading">
+                <div>
+                  <p class="eyebrow">٣ / المعاينة</p>
+                  <h2 id="preview-title">الحركة</h2>
+                </div>
+                <span class="frame-counter" id="frameCounter">— / —</span>
+              </div>
+
+              <div class="preview-stage" id="previewStage">
+                <div class="empty-state" id="emptyState">
+                  <span class="empty-sprite" aria-hidden="true">✦</span>
+                  <strong>ارفع sprite sheet للبدء</strong>
+                  <span>تقدر تستخدم صورة من لعبتك أو مشروعك.</span>
+                </div>
+                <canvas id="previewCanvas" class="preview-canvas" aria-label="معاينة الإطار الحالي" hidden></canvas>
+              </div>
+
+              <div class="controls-row">
+                <div class="transport-controls" aria-label="التحكم بالإطارات">
+                  <button class="icon-button" id="previousButton" type="button" aria-label="الإطار السابق" disabled>‹</button>
+                  <button class="play-button" id="playButton" type="button" disabled><span aria-hidden="true">▶</span> تشغيل</button>
+                  <button class="icon-button" id="nextButton" type="button" aria-label="الإطار التالي" disabled>›</button>
+                </div>
+                <button class="download-button" id="downloadButton" type="button" disabled>
+                  <span aria-hidden="true">↓</span> حفظ الإطار PNG
+                </button>
+              </div>
+              <p class="status-line" id="status" role="status" aria-live="polite">بانتظار صورة.</p>
+            </section>
+
+            <section class="panel sheet-panel" aria-labelledby="sheet-title">
+              <div class="panel-heading sheet-heading">
+                <div>
+                  <p class="eyebrow">مخطط الصورة</p>
+                  <h2 id="sheet-title">الإطارات على الصورة</h2>
+                </div>
+                <span class="sheet-summary" id="sheetSummary">—</span>
+              </div>
+              <div class="sheet-viewport" id="sheetViewport">
+                <div class="sheet-empty">ستظهر حدود الإطارات هنا بعد رفع الصورة.</div>
+                <canvas id="sheetCanvas" class="sheet-canvas" aria-label="صورة الإطارات مع حدود التقسيم" hidden></canvas>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>مشروع مفتوح المصدر لصنّاع الألعاب</span>
+        <span>بدون تسجيل دخول · بدون رفع ملفات</span>
+      </footer>
+    </div>
+  </body>
+</html>
