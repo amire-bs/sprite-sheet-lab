@@ -38,6 +38,9 @@ button:focus-visible, input:focus-visible, .drop-zone:focus-visible {
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 15px; }
 .brand-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; color: var(--accent); background: rgba(134, 246, 187, .11); font-size: 21px; }
 .topbar-note { color: var(--muted); font-size: 13px; }
+.topbar-actions { display: flex; align-items: center; gap: 14px; }
+.language-button { min-height: 32px; padding: 0 11px; border: 1px solid #3b465a; border-radius: 8px; color: var(--accent); background: rgba(32, 38, 53, .7); font-size: 11px; cursor: pointer; }
+.language-button:hover { border-color: var(--accent); background: rgba(134, 246, 187, .08); }
 
 .intro { padding: 48px 0 30px; max-width: 780px; }
 .eyebrow { margin: 0 0 8px; color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .16em; }
@@ -116,6 +119,8 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   .site-shell { width: min(100% - 24px, 1180px); }
   .topbar { height: 60px; }
   .topbar-note { font-size: 10px; }
+  .topbar-actions { gap: 8px; }
+  .language-button { min-height: 29px; padding: 0 8px; }
   .intro { padding: 31px 0 22px; }
   .intro-copy { font-size: 13px; }
   .settings-panel, .preview-panel, .sheet-panel { padding: 16px; border-radius: 13px; }

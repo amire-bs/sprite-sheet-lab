@@ -10,6 +10,7 @@
 - اختيار إطار بعينه وحفظه كصورة PNG.
 - دعم لوحة المفاتيح: الأسهم للتنقل وSpace للتشغيل والإيقاف.
 - واجهة عربية متجاوبة، ولا تحتاج إلى تثبيت مكتبات.
+- زر للتبديل بين واجهتي العربية والإنجليزية.
 
 ## الاستخدام
 
@@ -28,7 +29,7 @@
 
 ## English
 
-Sprite Sheet Lab is a small, privacy-friendly browser tool for previewing sprite sheets. Adjust frame size, margins and spacing, play the animation, and export the current frame as PNG. It runs locally with no build step or dependencies.
+Sprite Sheet Lab is a small, privacy-friendly browser tool for previewing sprite sheets. Switch between Arabic and English, adjust frame size, margins and spacing, play the animation, and export the current frame as PNG. It runs locally with no build step or dependencies.
 
 ## الترخيص / License
 

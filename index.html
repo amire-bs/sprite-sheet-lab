@@ -19,14 +19,17 @@
           <span class="brand-mark" aria-hidden="true">▦</span>
           <span>مختبر الإطارات</span>
         </a>
-        <span class="topbar-note">أدوات بسيطة لصنّاع الألعاب</span>
+        <div class="topbar-actions">
+          <span class="topbar-note" data-i18n="topbarNote">أدوات بسيطة لصنّاع الألعاب</span>
+          <button class="language-button" id="languageToggle" type="button" aria-label="Switch to English">English</button>
+        </div>
       </header>
 
       <main id="top">
         <section class="intro" aria-labelledby="page-title">
-          <p class="eyebrow">SPRITE SHEET TOOL</p>
-          <h1 id="page-title">شوف الحركة قبل ما تدخلها لعبتك</h1>
-          <p class="intro-copy">
+          <p class="eyebrow" data-i18n="introEyebrow">SPRITE SHEET TOOL</p>
+          <h1 id="page-title" data-i18n="pageTitle">شوف الحركة قبل ما تدخلها لعبتك</h1>
+          <p class="intro-copy" data-i18n="introCopy">
             ارفع صورة الإطارات، اضبط أبعادها، وعاين الحركة. كل شيء يبقى على جهازك.
           </p>
         </section>
@@ -35,52 +38,52 @@
           <aside class="panel settings-panel">
             <div class="panel-heading">
               <div>
-                <p class="eyebrow">١ / الإعداد</p>
-                <h2>صورة الإطارات</h2>
+                <p class="eyebrow" data-i18n="setupEyebrow">١ / الإعداد</p>
+                <h2 data-i18n="sheetImage">صورة الإطارات</h2>
               </div>
               <span class="heading-icon" aria-hidden="true">↙</span>
             </div>
 
             <label class="drop-zone" id="dropZone" for="imageInput" tabindex="0">
               <span class="upload-icon" aria-hidden="true">↑</span>
-              <span class="drop-title">اسحب الصورة إلى هنا</span>
-              <span class="drop-hint">أو اضغط لاختيار ملف PNG أو JPG</span>
+              <span class="drop-title" data-i18n="dropTitle">اسحب الصورة إلى هنا</span>
+              <span class="drop-hint" data-i18n="dropHint">أو اضغط لاختيار ملف PNG أو JPG</span>
               <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
             </label>
-            <p class="file-name" id="fileName">ما تم اختيار صورة</p>
+            <p class="file-name" id="fileName" data-i18n="noImage">ما تم اختيار صورة</p>
 
             <div class="divider"></div>
 
             <div class="panel-heading compact-heading">
               <div>
-                <p class="eyebrow">٢ / التقسيم</p>
-                <h2>حجم الإطار</h2>
+                <p class="eyebrow" data-i18n="splitEyebrow">٢ / التقسيم</p>
+                <h2 data-i18n="frameSize">حجم الإطار</h2>
               </div>
             </div>
 
             <div class="field-grid">
               <label class="field">
-                <span>العرض</span>
+                <span data-i18n="width">العرض</span>
                 <span class="input-wrap"><input id="frameWidth" type="number" min="1" max="4096" value="32" inputmode="numeric" /><small>px</small></span>
               </label>
               <label class="field">
-                <span>الارتفاع</span>
+                <span data-i18n="height">الارتفاع</span>
                 <span class="input-wrap"><input id="frameHeight" type="number" min="1" max="4096" value="32" inputmode="numeric" /><small>px</small></span>
               </label>
               <label class="field">
-                <span>هامش أفقي</span>
+                <span data-i18n="marginX">هامش أفقي</span>
                 <span class="input-wrap"><input id="marginX" type="number" min="0" max="4096" value="0" inputmode="numeric" /><small>px</small></span>
               </label>
               <label class="field">
-                <span>هامش عمودي</span>
+                <span data-i18n="marginY">هامش عمودي</span>
                 <span class="input-wrap"><input id="marginY" type="number" min="0" max="4096" value="0" inputmode="numeric" /><small>px</small></span>
               </label>
               <label class="field">
-                <span>فراغ أفقي</span>
+                <span data-i18n="gapX">فراغ أفقي</span>
                 <span class="input-wrap"><input id="gapX" type="number" min="0" max="4096" value="0" inputmode="numeric" /><small>px</small></span>
               </label>
               <label class="field">
-                <span>فراغ عمودي</span>
+                <span data-i18n="gapY">فراغ عمودي</span>
                 <span class="input-wrap"><input id="gapY" type="number" min="0" max="4096" value="0" inputmode="numeric" /><small>px</small></span>
               </label>
             </div>
@@ -88,19 +91,19 @@
             <div class="divider"></div>
 
             <label class="field fps-field" for="fps">
-              <span class="fps-label"><span>سرعة الحركة</span><strong id="fpsValue">8 إطار/ث</strong></span>
+              <span class="fps-label"><span data-i18n="speed">سرعة الحركة</span><strong id="fpsValue">8 إطار/ث</strong></span>
               <input id="fps" class="range-input" type="range" min="1" max="24" value="8" />
             </label>
 
-            <p class="privacy-note"><span aria-hidden="true">◉</span> الصورة ما تنرفع لأي خادم؛ المعالجة داخل متصفحك.</p>
+            <p class="privacy-note"><span aria-hidden="true">◉</span> <span data-i18n="privacy">الصورة ما تنرفع لأي خادم؛ المعالجة داخل متصفحك.</span></p>
           </aside>
 
           <div class="results-column">
             <section class="panel preview-panel" aria-labelledby="preview-title">
               <div class="panel-heading preview-heading">
                 <div>
-                  <p class="eyebrow">٣ / المعاينة</p>
-                  <h2 id="preview-title">الحركة</h2>
+                  <p class="eyebrow" data-i18n="previewEyebrow">٣ / المعاينة</p>
+                  <h2 id="preview-title" data-i18n="animation">الحركة</h2>
                 </div>
                 <span class="frame-counter" id="frameCounter">— / —</span>
               </div>
@@ -108,20 +111,20 @@
               <div class="preview-stage" id="previewStage">
                 <div class="empty-state" id="emptyState">
                   <span class="empty-sprite" aria-hidden="true">✦</span>
-                  <strong>ارفع sprite sheet للبدء</strong>
-                  <span>تقدر تستخدم صورة من لعبتك أو مشروعك.</span>
+                  <strong data-i18n="emptyTitle">ارفع sprite sheet للبدء</strong>
+                  <span data-i18n="emptyHint">تقدر تستخدم صورة من لعبتك أو مشروعك.</span>
                 </div>
-                <canvas id="previewCanvas" class="preview-canvas" aria-label="معاينة الإطار الحالي" hidden></canvas>
+                <canvas id="previewCanvas" class="preview-canvas" aria-label="معاينة الإطار الحالي" data-i18n-aria="previewCanvasLabel" hidden></canvas>
               </div>
 
               <div class="controls-row">
-                <div class="transport-controls" aria-label="التحكم بالإطارات">
-                  <button class="icon-button" id="previousButton" type="button" aria-label="الإطار السابق" disabled>‹</button>
-                  <button class="play-button" id="playButton" type="button" disabled><span aria-hidden="true">▶</span> تشغيل</button>
-                  <button class="icon-button" id="nextButton" type="button" aria-label="الإطار التالي" disabled>›</button>
+                <div class="transport-controls" aria-label="التحكم بالإطارات" data-i18n-aria="controlsLabel">
+                  <button class="icon-button" id="previousButton" type="button" aria-label="الإطار السابق" data-i18n-aria="previousFrame" disabled>‹</button>
+                  <button class="play-button" id="playButton" type="button" disabled><span aria-hidden="true">▶</span><span id="playLabel" data-i18n="play">تشغيل</span></button>
+                  <button class="icon-button" id="nextButton" type="button" aria-label="الإطار التالي" data-i18n-aria="nextFrame" disabled>›</button>
                 </div>
                 <button class="download-button" id="downloadButton" type="button" disabled>
-                  <span aria-hidden="true">↓</span> حفظ الإطار PNG
+                  <span aria-hidden="true">↓</span> <span data-i18n="download">حفظ الإطار PNG</span>
                 </button>
               </div>
               <p class="status-line" id="status" role="status" aria-live="polite">بانتظار صورة.</p>
@@ -130,14 +133,14 @@
             <section class="panel sheet-panel" aria-labelledby="sheet-title">
               <div class="panel-heading sheet-heading">
                 <div>
-                  <p class="eyebrow">مخطط الصورة</p>
-                  <h2 id="sheet-title">الإطارات على الصورة</h2>
+                  <p class="eyebrow" data-i18n="sheetMap">مخطط الصورة</p>
+                  <h2 id="sheet-title" data-i18n="framesOnSheet">الإطارات على الصورة</h2>
                 </div>
                 <span class="sheet-summary" id="sheetSummary">—</span>
               </div>
               <div class="sheet-viewport" id="sheetViewport">
-                <div class="sheet-empty">ستظهر حدود الإطارات هنا بعد رفع الصورة.</div>
-                <canvas id="sheetCanvas" class="sheet-canvas" aria-label="صورة الإطارات مع حدود التقسيم" hidden></canvas>
+                <div class="sheet-empty" data-i18n="sheetEmpty">ستظهر حدود الإطارات هنا بعد رفع الصورة.</div>
+                <canvas id="sheetCanvas" class="sheet-canvas" aria-label="صورة الإطارات مع حدود التقسيم" data-i18n-aria="sheetCanvasLabel" hidden></canvas>
               </div>
             </section>
           </div>
@@ -145,8 +148,8 @@
       </main>
 
       <footer class="footer">
-        <span>مشروع مفتوح المصدر لصنّاع الألعاب</span>
-        <span>بدون تسجيل دخول · بدون رفع ملفات</span>
+        <span data-i18n="footerProject">مشروع مفتوح المصدر لصنّاع الألعاب</span>
+        <span data-i18n="footerPrivacy">بدون تسجيل دخول · بدون رفع ملفات</span>
       </footer>
     </div>
   </body>
